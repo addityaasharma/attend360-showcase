@@ -10,7 +10,7 @@
 
 ## Next
 
-1. Deliver the weekly digest: needs push tokens and a system sender for in-app messages.
+1. Weekly digest: built on the server (in-app message plus push). Remaining: the mobile app registering its push token (needs `expo-notifications`, FCM credentials and a development build), Hindi and German text, and a school-wide Admin digest.
 2. Timetable solver: rooms, breaks and pinned lessons; run the search off the request thread. (The Admin screen, with days and teacher unavailability, is done.)
-3. Production hardening: error alerting, Maestro E2E, profiling the attendance submit path. (Tracing, the load test and the backup runbook with a verified restore drill are done.)
+3. Production hardening: error alerting, Maestro E2E (two login flows written, never run on a device). (Tracing, the load test and the backup runbook with a verified restore drill are done.)
 4. Assistant: more tools (leave overview, teacher attendance), larger or tuned model, stronger fact checks in evals.

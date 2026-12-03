@@ -37,6 +37,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 - **Offline-first attendance:** drafts persist locally; failed submits queue and sync on mount, every 30 s and on foreground.
 - **Security by default:** server-side RBAC with teacher permission scope (class, slot, weekday), OTP quota, formula-injection-safe CSV.
 - **Tests on a real database:** 21 integration tests on PostgreSQL covering auth rotation, attendance and tenant isolation, which found and fixed a concurrent-submit race ([story](docs/testing.md)).
+- **Weekly digest and device tokens:** a scheduled job messages each class's teachers about students to watch, repeat-safe via the audit log ([design](docs/ai.md)).
 - **Load tested:** about 80 attendance submits per second per API process with zero failures; the API process is the limit, not the database ([results](docs/performance.md)).
 - **Constraint solving:** backtracking with forward checking plus local-search improvement; 30 classes solve in about 130 ms, and the known limit (about 97% teacher load) is documented.
 - **Background jobs:** retrying, idempotent jobs on Postgres (pg-boss) behind an interface, with a dead-letter queue.
