@@ -1,15 +1,14 @@
 # Roadmap
 
-Order of work after the Phase 6 mobile screens. Each item is one PR.
+## Done
 
-1. **Job queue and notifications.** `JobQueue` interface, outbox table, retry with backoff, dead-letter state. Console drivers for push and WhatsApp until credentials arrive. See `docs/adr/0001-job-queue.md`.
-2. **Absence early warning.** Rule-based risk score per student, weekly digest for class teacher and Admin. See `docs/ai.md`.
-3. **Ask Attend assistant.** Tool-calling LLM over tenant-scoped read tools, with an eval suite in CI. See `docs/ai.md`.
-4. **Timetable solver.** Constraint solver builds conflict-free timetables from teacher availability and class load.
-5. **Production hardening.** OpenTelemetry traces, Sentry, Testcontainers integration tests, k6 load test of attendance submit, Maestro E2E, backups runbook.
+- Job queue on Postgres with retry, backoff and dead-letter ([ADR 0001](adr/0001-job-queue.md)); notification pipeline with console drivers.
+- Absence early warning: rule-based score, endpoint, weekly snapshots, mobile screen.
+- Ask Attend assistant on a self-hosted open model ([ADR 0002](adr/0002-self-hosted-open-source-model.md)): tools, pre-check, per-school toggle and monthly cap, teacher access, mobile chat screen, Super Admin controls, live and offline evals ([results](ai-evaluation.md)).
 
-## Decisions needed before starting
+## Next
 
-- Queue backend (pg-boss vs BullMQ + Redis): see the ADR.
-- LLM provider SDK and per-school monthly AI cap.
-- Whether AI is on by default per school (proposed: off, Super Admin toggle, same as WhatsApp).
+1. Deliver the weekly digest: needs push tokens and a system sender for in-app messages.
+2. Timetable solver: constraint solver builds conflict-free timetables from teacher availability and class load.
+3. Production hardening: OpenTelemetry traces, Sentry, Testcontainers integration tests, k6 load test of attendance submit, Maestro E2E, backups runbook.
+4. Assistant: more tools (leave overview, teacher attendance), larger or tuned model, stronger fact checks in evals.

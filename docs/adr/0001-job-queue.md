@@ -1,6 +1,6 @@
 # ADR 0001: Job queue
 
-Status: proposed
+Status: accepted (2026-12-03). Enqueue is currently after commit; transactional enqueue with the business write is a follow-up.
 
 ## Context
 

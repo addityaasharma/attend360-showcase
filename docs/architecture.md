@@ -53,6 +53,28 @@ Short-lived access token, rotating refresh token with reuse detection, password 
 
 `MessageUsage` events aggregate per school and period into invoices using per-school or default rates. Generation is idempotent per school and period; amounts are integer minor units.
 
+## Background jobs and notifications
+
+`JobQueue` is an interface with a pg-boss driver (Postgres, no extra service) and an in-memory driver for tests. Jobs retry with backoff, failures land in a per-job dead-letter queue, and an idempotency key prevents duplicates. Notification delivery sits behind a `Notifier` interface (push, WhatsApp); drivers are console-only until provider credentials exist. See [ADR 0001](adr/0001-job-queue.md).
+
+## Absence early warning
+
+A pure scoring function turns 30 school days of attendance into a 0 to 100 score from absence rate, current streak, worsening trend and weekday pattern, plus the top reasons as codes. A weekly cron job (Monday 07:00 IST) stores a snapshot per student so the API can show week-over-week change. The score is explainable on purpose: a teacher can see why a student was flagged.
+
+## Assistant
+
+```mermaid
+flowchart LR
+  Q[Question] --> G[Pre-check: block writes and overrides]
+  G --> L[Model, OpenAI-compatible, self-hosted]
+  L -->|tool call| V[Zod validation and role scope]
+  V --> T[Read-only tools over existing services]
+  T --> L
+  L --> A[Answer plus tools used]
+```
+
+The model never sees SQL or Prisma and never writes. Tools reuse the existing services, so tenant scoping and teacher scope apply unchanged. Limits: 5 tool calls, one retry on invalid calls, a token cap, a per-school toggle (default off) and a monthly cap counted from audit entries. See [AI design](ai.md) and [evaluation](ai-evaluation.md).
+
 ## Deployment
 
 Docker Compose on a single VPS: reverse proxy with TLS, API container, PostgreSQL with a persistent volume, static web builds. Daily off-box backups, firewall limited to 80, 443 and SSH, non-root deploy user. Mobile ships through EAS to the stores.
