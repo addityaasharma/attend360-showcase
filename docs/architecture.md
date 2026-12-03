@@ -61,6 +61,10 @@ Short-lived access token, rotating refresh token with reuse detection, password 
 
 A pure scoring function turns 30 school days of attendance into a 0 to 100 score from absence rate, current streak, worsening trend and weekday pattern, plus the top reasons as codes. A weekly cron job (Monday 07:00 IST) stores a snapshot per student so the API can show week-over-week change. The score is explainable on purpose: a teacher can see why a student was flagged.
 
+## Timetable generation
+
+A pure function, `solveTimetable`, takes classes, subjects, teachers, availability and a period grid and returns a proposed timetable, an infeasibility explanation, or a timeout. It diagnoses impossible requests first, builds a plan by backtracking with forward checking, then improves it with local search. Nothing is saved; an Admin reviews and applies the plan through the existing timetable endpoint. See [timetable solver](timetable-solver.md).
+
 ## Assistant
 
 ```mermaid

@@ -9,6 +9,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 - Teacher leave with substitute suggestion and acceptance flow.
 - Messaging with confirmation and password re-verification.
 - Super Admin console: institutes, usage metering, rates and invoices.
+- Timetable generation: a dependency-free constraint solver proposes conflict-free weekly timetables with plain-language reasons when a request is impossible ([design and benchmarks](docs/timetable-solver.md)).
 - Absence early warning: explainable risk score per student with weekly snapshots.
 - Ask Attend: a read-only assistant on a self-hosted open-source model, with per-school controls and a measured evaluation ([design](docs/ai.md), [results](docs/ai-evaluation.md)).
 
@@ -31,6 +32,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 - **Strict layering:** routes, services, repositories. Mutations write their audit entry in the same transaction.
 - **Offline-first attendance:** drafts persist locally; failed submits queue and sync on mount, every 30 s and on foreground.
 - **Security by default:** server-side RBAC with teacher permission scope (class, slot, weekday), OTP quota, formula-injection-safe CSV.
+- **Constraint solving:** backtracking with forward checking plus local-search improvement; 30 classes solve in about 130 ms, and the known limit (about 97% teacher load) is documented.
 - **Background jobs:** retrying, idempotent jobs on Postgres (pg-boss) behind an interface, with a dead-letter queue.
 - **AI with guardrails:** read-only tools, role scope, pre-check, call caps, audit, a per-school toggle and monthly cap, and a live eval suite that scored 12 of 14 on a 3B model.
 - **Billing and metering:** usage events become idempotent monthly invoices in integer minor units.
@@ -39,6 +41,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 
 - [Architecture and system design](docs/architecture.md)
 - [AI features design](docs/ai.md)
+- [Timetable solver](docs/timetable-solver.md)
 - [AI evaluation](docs/ai-evaluation.md)
 - [ADR 0001: job queue](docs/adr/0001-job-queue.md)
 - [ADR 0002: self-hosted open-source model](docs/adr/0002-self-hosted-open-source-model.md)
