@@ -12,6 +12,10 @@ flowchart LR
   API --> S[(Object storage)]
 ```
 
+## Composition root
+
+`createContainer` builds every repository, service and the Express app from a database, logger and job queue. The server and the integration tests both use it, so tests run the wiring that ships. See [testing](testing.md).
+
 ## Request flow
 
 ```mermaid
@@ -35,7 +39,7 @@ Planned hardening: Postgres row-level security as a second barrier.
 
 ## Attendance write path
 
-Peak load is the First and Last slot submits across all schools within a short window. A session is unique per `(classId, date, slot)`, so retries are idempotent. Records are unique per `(sessionId, studentId)`. Reports read from indexed `(schoolId, date)`. Scale path: partition by month, then a read replica for reports.
+Peak load is the First and Last slot submits across all schools within a short window. A session is unique per `(classId, date, slot)`, so retries are idempotent. Records are unique per `(sessionId, studentId)`. Reports read from indexed `(schoolId, date)`. Concurrent submits of one session (two devices syncing together) are serialised with a Postgres advisory lock keyed by class, date and slot, so find-then-create cannot race on the unique key. Scale path: partition by month, then a read replica for reports.
 
 ## Offline sync
 

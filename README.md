@@ -32,6 +32,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 - **Strict layering:** routes, services, repositories. Mutations write their audit entry in the same transaction.
 - **Offline-first attendance:** drafts persist locally; failed submits queue and sync on mount, every 30 s and on foreground.
 - **Security by default:** server-side RBAC with teacher permission scope (class, slot, weekday), OTP quota, formula-injection-safe CSV.
+- **Tests on a real database:** 21 integration tests on PostgreSQL covering auth rotation, attendance and tenant isolation, which found and fixed a concurrent-submit race ([story](docs/testing.md)).
 - **Constraint solving:** backtracking with forward checking plus local-search improvement; 30 classes solve in about 130 ms, and the known limit (about 97% teacher load) is documented.
 - **Background jobs:** retrying, idempotent jobs on Postgres (pg-boss) behind an interface, with a dead-letter queue.
 - **AI with guardrails:** read-only tools, role scope, pre-check, call caps, audit, a per-school toggle and monthly cap, and a live eval suite that scored 12 of 14 on a 3B model.
@@ -41,6 +42,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 
 - [Architecture and system design](docs/architecture.md)
 - [AI features design](docs/ai.md)
+- [Testing strategy](docs/testing.md)
 - [Timetable solver](docs/timetable-solver.md)
 - [AI evaluation](docs/ai-evaluation.md)
 - [ADR 0001: job queue](docs/adr/0001-job-queue.md)
