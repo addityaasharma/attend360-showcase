@@ -12,5 +12,5 @@
 
 1. Deliver the weekly digest: needs push tokens and a system sender for in-app messages.
 2. Timetable solver: an Admin screen to describe the problem, review the proposal and apply it; rooms, breaks and pinned lessons; run the search off the request thread.
-3. Production hardening: OpenTelemetry traces, Sentry, Maestro E2E, backups runbook.
+3. Production hardening: error alerting, Maestro E2E, backups runbook.
 4. Assistant: more tools (leave overview, teacher attendance), larger or tuned model, stronger fact checks in evals.

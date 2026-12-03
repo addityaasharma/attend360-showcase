@@ -49,6 +49,7 @@ Case study of a production-style system: one React Native app (iOS and Android),
 - [AI features design](docs/ai.md)
 - [Testing strategy](docs/testing.md)
 - [Performance and load test](docs/performance.md)
+- [Observability: tracing to a self-hosted collector](docs/observability.md)
 - [Timetable solver](docs/timetable-solver.md)
 - [AI evaluation](docs/ai-evaluation.md)
 - [ADR 0001: job queue](docs/adr/0001-job-queue.md)
