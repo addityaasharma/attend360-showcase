@@ -11,6 +11,6 @@
 ## Next
 
 1. Deliver the weekly digest: needs push tokens and a system sender for in-app messages.
-2. Timetable solver: an Admin screen to describe the problem, review the proposal and apply it; rooms, breaks and pinned lessons; run the search off the request thread.
-3. Production hardening: error alerting, Maestro E2E, backups runbook.
+2. Timetable solver: rooms, breaks and pinned lessons; run the search off the request thread. (The Admin screen, with days and teacher unavailability, is done.)
+3. Production hardening: error alerting, Maestro E2E, profiling the attendance submit path. (Tracing, the load test and the backup runbook with a verified restore drill are done.)
 4. Assistant: more tools (leave overview, teacher attendance), larger or tuned model, stronger fact checks in evals.
