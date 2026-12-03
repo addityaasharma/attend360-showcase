@@ -56,3 +56,7 @@ Single runs on a 3.5 GB RAM CPU machine, 6 days x 6 periods, 5 periods per subje
 - Soft costs are fixed. Teacher day-balance only steers the search and is not part of the reported cost.
 - No rooms, double periods, lunch breaks or fixed pinned lessons yet.
 - The search runs on the request thread for at most 1.5 s. For larger schools it should move to the job queue or a worker thread.
+
+## Admin screen
+
+The web console has a Timetable tab for Admins: periods, subjects with teacher and weekly count per class, generate, review the proposed week grid, then apply. Nothing is saved until Apply. Teacher unavailability is supported by the API but not yet in the form.
